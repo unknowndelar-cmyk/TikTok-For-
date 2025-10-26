@@ -1,0 +1,92 @@
+tiktok
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Video Downloader</title>
+<style>
+    body {
+        background: #111;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+    }
+    .container {
+        max-width: 400px;
+        margin: auto;
+        background: #1c1c1c;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #444;
+    }
+    input[type="text"] {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 5px;
+    }
+    button {
+        background: #ff0050;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #ff3366;
+    }
+    footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #999;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎵 TikTok Video Downloader</h2>
+        <p>Paste your TikTok video link below:</p>
+        <input type="text" id="videoURL" placeholder="https://www.tiktok.com/..." />
+        <button onclick="downloadVideo()">Download</button>
+        <p id="status"></p>
+    </div>
+
+    <footer>© 2025 TikTok Downloader</footer>
+
+<script>
+function downloadVideo() {
+    const url = document.getElementById('videoURL').value.trim();
+    const status = document.getElementById('status');
+
+    if (!url) {
+        status.innerHTML = "❌ Please enter a TikTok link.";
+        return;
+    }
+
+    // Example API endpoint — replace with your backend or a downloader API
+    const api = `https://example.com/api/tiktok?url=${encodeURIComponent(url)}`;
+
+    status.innerHTML = "⏳ Fetching video...";
+
+    fetch(api)
+        .then(res => res.json())
+        .then(data => {
+            if (data.videoUrl) {
+                window.location.href = data.videoUrl;
+                status.innerHTML = "✅ Download started!";
+            } else {
+                status.innerHTML = "⚠️ Failed to get video link.";
+            }
+        })
+        .catch(() => {
+            status.innerHTML = "❌ Error fetching video. Try again later.";
+        });
+}
+</script>
+</body>
+</html>
